@@ -1,0 +1,34 @@
+media:
+  input: assets/img
+  output: /assets/img
+
+content:
+  - name: posts
+    label: 블로그 글쓰기 (Posts)
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        label: 글 제목
+        type: string
+        required: true
+      - name: date
+        label: 작성일시
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm:ss +0900"
+      - name: categories
+        label: 카테고리 (예: FortiGate, VPN 순서로 입력)
+        type: list
+      - name: tags
+        label: 태그
+        type: list
+      - name: mermaid
+        label: 구성도(Mermaid) 사용 여부
+        type: boolean
+        default: true
+      - name: body
+        label: 본문 내용
+        type: rich-text
