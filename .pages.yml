@@ -39,6 +39,10 @@ content:
         label: 구성도(Mermaid) 코드 변환 사용
         type: boolean
         default: true
+      - name: published
+        label: 공개 발행 여부 (끄면 임시저장 상태 유지)
+        type: boolean
+        default: false
       - name: body
         label: 본문 내용
         type: rich-text
