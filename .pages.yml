@@ -1,0 +1,72 @@
+media:
+  input: assets/img
+  output: /assets/img
+
+content:
+  - name: posts
+    label: 블로그 글쓰기 (Posts)
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        label: 글 제목
+        type: string
+        required: true
+      - name: date
+        label: 작성일시
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm:ss +0900"
+      - name: categories
+        label: 카테고리 (대분류, 소분류 순서로 선택)
+        type: reference
+        options:
+          collection: categories
+          multiple: true
+          value: "{name}"
+          label: "{name}"
+      - name: tags
+        label: 태그 (원하는 만큼 선택)
+        type: reference
+        options:
+          collection: tags
+          multiple: true
+          value: "{name}"
+          label: "{name}"
+      - name: mermaid
+        label: 구성도(Mermaid) 코드 변환 사용
+        type: boolean
+        default: true
+      - name: body
+        label: 본문 내용
+        type: rich-text
+
+  - name: categories
+    label: 카테고리 관리
+    type: collection
+    path: _data/categories
+    format: yaml
+    filename: "{primary}.yml"
+    view:
+      fields: [name]
+    fields:
+      - name: name
+        label: 카테고리 이름 (FortiGate, VPN, Network)
+        type: string
+        required: true
+
+  - name: tags
+    label: 태그 관리
+    type: collection
+    path: _data/tags
+    format: yaml
+    filename: "{primary}.yml"
+    view:
+      fields: [name]
+    fields:
+      - name: name
+        label: 태그 이름 (fortigate, web-filter, ssl-inspection)
+        type: string
+        required: true
