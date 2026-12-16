@@ -20,11 +20,13 @@ content:
           time: true
           format: "yyyy-MM-dd HH:mm:ss +0900"
       - name: categories
-        label: 카테고리 (예: FortiGate, VPN 순서로 입력)
-        type: list
+        label: 카테고리 (대분류, 소분류 순서로 추가)
+        type: string
+        list: true
       - name: tags
         label: 태그
-        type: list
+        type: string
+        list: true
       - name: mermaid
         label: 구성도(Mermaid) 사용 여부
         type: boolean
