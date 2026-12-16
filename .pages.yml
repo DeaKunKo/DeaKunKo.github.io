@@ -20,13 +20,20 @@ content:
           time: true
           format: "yyyy-MM-dd HH:mm:ss +0900"
       - name: categories
-        label: 카테고리 (대분류, 소분류 순서로 추가)
-        type: string
-        list: true
+        label: 카테고리 (대분류, 소분류 순서로 선택 또는 새 이름 입력 후 엔터)
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - FortiGate
+            - Security Profiles
       - name: tags
-        label: 태그
-        type: string
-        list: true
+        label: 태그 (입력 후 엔터)
+        type: select
+        options:
+          multiple: true
+          creatable: true
       - name: mermaid
         label: 구성도(Mermaid) 사용 여부
         type: boolean
